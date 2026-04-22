@@ -1,0 +1,199 @@
+﻿<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DogCare 2 | Інтерактивний довідник порід собак</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm app-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="#top">DogCare 2</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Перемкнути навігацію">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#catalog">Каталог порід</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tips">Поради</a></li>
+        <li class="nav-item"><a class="nav-link" href="#table-section">Порівняння</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Контакти</a></li>
+        <li class="nav-item mt-2 mt-lg-0">
+          <button id="themeToggle" class="btn btn-sm btn-outline-light">Темна тема</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="hero-section d-flex align-items-center">
+  <div class="container">
+    <div class="col-12 col-lg-8 hero-card">
+      <span class="badge text-bg-light mb-3 px-3 py-2">Лабораторна робота 2</span>
+      <h1 class="display-5 fw-bold mb-3">Інтерактивний каталог популярних порід собак</h1>
+      <p class="lead mb-4">
+        Сайт продовжує тему першої лабораторної роботи. Тут зібрано короткі характеристики порід,
+        орієнтовну середню вартість, рівень активності та поради щодо догляду.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="#catalog" class="btn btn-light btn-lg">Переглянути породи</a>
+        <button class="btn btn-outline-light btn-lg" data-bs-toggle="modal" data-bs-target="#memoModal">Швидка пам'ятка</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="pt-4 pb-1">
+    <div class="container">
+      <div class="alert alert-warning border-0 shadow-sm" role="alert">
+        <strong>Нагадування:</strong> перед вибором породи важливо врахувати розмір житла, бюджет на догляд, рівень активності та час, який власник готовий приділяти собаці щодня.
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="py-5">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+        <div>
+          <h2 class="mb-2">Каталог порід</h2>
+          <p class="text-secondary mb-0">
+            Картки генеруються динамічно з JavaScript-масиву. Для зручності доступний фільтр за типом породи.
+          </p>
+        </div>
+        <span class="badge rounded-pill text-bg-secondary px-3 py-2">8 порід у каталозі</span>
+      </div>
+      <div id="controls" class="mb-4"></div>
+      <div id="cards-container" class="row g-4"></div>
+    </div>
+  </section>
+
+  <section id="tips" class="py-5 tips-section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-7">
+          <h2 class="mb-3">Практичні поради перед вибором собаки</h2>
+          <div class="accordion shadow-sm" id="careAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                  Як правильно обрати породу для квартири
+                </button>
+              </h2>
+              <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#careAccordion">
+                <div class="accordion-body">
+                  Для квартири краще обирати породи з помірною активністю або компактними розмірами. Водночас навіть маленькі собаки потребують регулярних прогулянок і спілкування.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingTwo">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                  Від чого залежить вартість утримання
+                </button>
+              </h2>
+              <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#careAccordion">
+                <div class="accordion-body">
+                  На витрати впливають корм, профілактичні огляди, грумінг, щеплення, аксесуари та можливі особливості здоров'я конкретної породи.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingThree">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                  Чому важливо враховувати темперамент
+                </button>
+              </h2>
+              <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#careAccordion">
+                <div class="accordion-body">
+                  Одні породи спокійніші та краще підходять для сімейного ритму, інші потребують більше навантаження, тренувань і досвіду від власника.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5" id="table-section">
+          <div class="card border-0 shadow-sm schedule-card h-100">
+            <div class="card-body">
+              <h3 class="h4 mb-3">Швидке порівняння</h3>
+              <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                  <thead class="table-light">
+                  <tr>
+                    <th>Порода</th>
+                    <th>Розмір</th>
+                    <th>Активність</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <tr><td>Чихуахуа</td><td>Малий</td><td>Середня</td></tr>
+                  <tr><td>Мопс</td><td>Малий</td><td>Низька</td></tr>
+                  <tr><td>Французький бульдог</td><td>Малий</td><td>Низька</td></tr>
+                  <tr><td>Коргі</td><td>Середній</td><td>Висока</td></tr>
+                  <tr><td>Шиба-іну</td><td>Середній</td><td>Висока</td></tr>
+                  <tr><td>Лабрадор</td><td>Великий</td><td>Висока</td></tr>
+                  <tr><td>Хаскі</td><td>Великий</td><td>Дуже висока</td></tr>
+                  <tr><td>Німецька вівчарка</td><td>Великий</td><td>Висока</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-5">
+    <div class="container">
+      <div class="card border-0 shadow-sm contact-card">
+        <div class="card-body p-4 p-lg-5 d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center gap-3">
+          <div>
+            <h2 class="h3 mb-2">Потрібна коротка пам'ятка?</h2>
+            <p class="mb-0 text-secondary">
+              Сторінка зберігає обрану тему оформлення та вибраний фільтр після перезавантаження, що відповідає вимогам лабораторної роботи.
+            </p>
+          </div>
+          <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#memoModal">Відкрити пам'ятку</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="py-4">
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+    <p class="mb-0">DogCare 2. Інтерактивний каталог порід собак.</p>
+    <p class="mb-0">Малицький Микита, ПЗ-24-1, <span id="currentYear">2026</span>.</p>
+  </div>
+</footer>
+
+<div class="modal fade" id="memoModal" tabindex="-1" aria-labelledby="memoModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="memoModalLabel">Пам'ятка майбутньому власнику</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрити"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="mb-0 ps-3">
+          <li>Оцініть свій щоденний графік перед вибором активної породи.</li>
+          <li>Уточнюйте не лише ціну цуценяти, а й витрати на утримання.</li>
+          <li>Враховуйте особливості здоров'я конкретної породи.</li>
+          <li>Соціалізація та базове виховання потрібні будь-якому собаці.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрити</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

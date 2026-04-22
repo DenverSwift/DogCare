@@ -1,0 +1,237 @@
+﻿:root {
+  --bg-main: #f6efe5;
+  --bg-soft: #efe2ce;
+  --text-main: #3f2f22;
+  --text-muted: #6a5540;
+  --accent: #9a6b3d;
+  --accent-strong: #7f542c;
+  --card-bg: #fffdf9;
+  --nav-bg: rgba(78, 58, 37, 0.92);
+  --nav-border: rgba(255, 255, 255, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  padding-top: 74px;
+}
+
+.app-navbar {
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  backdrop-filter: blur(6px);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nav-link {
+  font-weight: 600;
+}
+
+.hero-section {
+  min-height: calc(86vh - 74px);
+  background-image: linear-gradient(120deg, rgba(63, 47, 34, 0.72), rgba(63, 47, 34, 0.38)), url("images/hero-dog.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-card {
+  background: rgba(245, 234, 218, 0.21);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  padding: 2rem;
+  color: #fff;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+}
+
+.hero-card .lead {
+  max-width: 62ch;
+}
+
+#catalog h2,
+#tips h2 {
+  color: var(--text-main);
+}
+
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.btn-filter {
+  border: 1px solid var(--accent);
+  color: var(--accent-strong);
+  background: #fff;
+  border-radius: 999px;
+  padding-inline: 1rem;
+  font-weight: 600;
+}
+
+.btn-filter:hover,
+.btn-filter:focus-visible {
+  border-color: var(--accent-strong);
+  color: #fff;
+  background: var(--accent-strong);
+}
+
+.btn-filter.active {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.breed-card {
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--card-bg);
+  box-shadow: 0 12px 28px rgba(63, 47, 34, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.breed-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 30px rgba(63, 47, 34, 0.2);
+}
+
+.breed-image {
+  height: 260px;
+  object-fit: cover;
+}
+
+.breed-card .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.breed-description {
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+.breed-price {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  margin-bottom: 0;
+}
+
+.breed-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tips-section {
+  background-image: linear-gradient(130deg, rgba(239, 226, 206, 0.82), rgba(246, 239, 229, 0.92)), url("images/tips-bg.avif");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.accordion-button {
+  font-weight: 600;
+}
+
+.accordion-button:not(.collapsed) {
+  background: rgba(154, 107, 61, 0.18);
+  color: var(--text-main);
+}
+
+.schedule-card {
+  border-radius: 18px;
+}
+
+.schedule-card th {
+  white-space: nowrap;
+}
+
+.contact-card {
+  border-radius: 20px;
+  background: linear-gradient(120deg, #fffdf9, #f3e7d7);
+}
+
+footer {
+  background: #e8d7bf;
+  color: #4b3927;
+  border-top: 1px solid rgba(75, 57, 39, 0.16);
+}
+
+body[data-bs-theme="dark"] {
+  --bg-main: #191613;
+  --bg-soft: #241d18;
+  --text-main: #f1e4d2;
+  --text-muted: #d4bea5;
+  --accent: #cca173;
+  --accent-strong: #e3ba8f;
+  --card-bg: #27211b;
+  --nav-bg: rgba(22, 19, 16, 0.95);
+  --nav-border: rgba(255, 255, 255, 0.08);
+}
+
+body[data-bs-theme="dark"] .hero-card {
+  background: rgba(16, 14, 12, 0.52);
+}
+
+body[data-bs-theme="dark"] .btn-filter {
+  background: transparent;
+  color: #f1e4d2;
+  border-color: #c49a70;
+}
+
+body[data-bs-theme="dark"] .btn-filter:hover,
+body[data-bs-theme="dark"] .btn-filter:focus-visible,
+body[data-bs-theme="dark"] .btn-filter.active {
+  background: #c49a70;
+  border-color: #c49a70;
+  color: #1c1713;
+}
+
+body[data-bs-theme="dark"] .tips-section {
+  background-image: linear-gradient(130deg, rgba(21, 18, 14, 0.94), rgba(34, 28, 22, 0.96)), url("images/tips-bg.avif");
+}
+
+body[data-bs-theme="dark"] .contact-card {
+  background: linear-gradient(120deg, #27211b, #2e251d);
+}
+
+body[data-bs-theme="dark"] footer {
+  background: #1f1914;
+  color: #dbc6aa;
+  border-top-color: rgba(219, 198, 170, 0.16);
+}
+
+@media (max-width: 991.98px) {
+  body {
+    padding-top: 70px;
+  }
+
+  .hero-section {
+    min-height: calc(74vh - 70px);
+  }
+
+  .hero-card {
+    padding: 1.4rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-card h1 {
+    font-size: 1.8rem;
+  }
+
+  .breed-image {
+    height: 220px;
+  }
+}
